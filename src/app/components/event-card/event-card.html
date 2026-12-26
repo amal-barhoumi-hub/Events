@@ -1,0 +1,43 @@
+<article class="event-card">
+  <div class="card-image-wrapper">
+    <img [src]="event().imageUrl" [alt]="event().title" class="card-image" />
+    <span class="card-category">{{ event().category | uppercase }}</span>
+  </div>
+
+  <div class="card-body">
+    <h3 class="card-title">{{ event().title }}</h3>
+
+    <div class="card-meta">
+      <span class="meta-item">
+        📅 {{ event().date | date:'dd MMMM yyyy' : '' : 'fr-FR' }}
+      </span>
+      <span class="meta-item">
+        📍 {{ event().place }}
+      </span>
+      <span class="meta-item meta-price" [class.free]="event().price === 0">
+        @if (event().price === 0) {
+          🎟️ Gratuit
+        } @else {
+          🎟️ {{ event().price | currency:'EUR':'symbol':'1.0-0' }}
+        }
+      </span>
+    </div>
+
+    <div class="card-actions">
+      <a [routerLink]="['/events', event().id]" class="btn btn-details">
+        Voir les détails
+      </a>
+      <button
+        class="btn btn-favorite"
+        [class.active]="isFavorite()"
+        (click)="onToggleFavorite()"
+      >
+        @if (isFavorite()) {
+          ❤️ Retirer
+        } @else {
+          🤍 Favoris
+        }
+      </button>
+    </div>
+  </div>
+</article>
