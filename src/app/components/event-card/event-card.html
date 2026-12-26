@@ -1,6 +1,6 @@
 <article class="event-card">
   <div class="card-image-wrapper">
-    <img [src]="event().imageUrl" [alt]="event().title" class="card-image" />
+    <img [src]="event().imageUrl" [alt]="event().title" class="card-image" loading="eager" />
     <span class="card-category">{{ event().category | uppercase }}</span>
   </div>
 
@@ -9,7 +9,7 @@
 
     <div class="card-meta">
       <span class="meta-item">
-        📅 {{ event().date | date:'dd MMMM yyyy' : '' : 'fr-FR' }}
+        📅 {{ event().date | date:'dd MMMM yyyy' }}
       </span>
       <span class="meta-item">
         📍 {{ event().place }}

@@ -82,8 +82,3 @@ src/app/
 | C12 | Lazy loading d'`AboutComponent` | `loadComponent()` |
 | D13 | CSS responsive : grid, flexbox, media queries | CSS3 |
 
----
-
-## Auteure
-
-**Amal Barhoumi** — IACC, 2026

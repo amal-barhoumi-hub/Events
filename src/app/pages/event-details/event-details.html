@@ -1,0 +1,53 @@
+@if (event(); as e) {
+  <div class="details-page">
+    <a routerLink="/events" class="back-link">← Retour aux événements</a>
+
+    <div class="details-card">
+      <div class="details-image-wrapper">
+        <img [src]="e.imageUrl" [alt]="e.title" class="details-image" />
+        <span class="details-category">{{ e.category | uppercase }}</span>
+      </div>
+
+      <div class="details-body">
+        <h1 class="details-title">{{ e.title }}</h1>
+
+        <div class="details-meta">
+          <div class="meta-row">
+            <span class="meta-label">📅 Date</span>
+            <span>{{ e.date | date:'EEEE d MMMM yyyy' }}</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">📍 Lieu</span>
+            <span>{{ e.place }}</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">🎟️ Prix</span>
+            <span [class.free]="e.price === 0" class="price-value">
+              @if (e.price === 0) {
+                Gratuit
+              } @else {
+                {{ e.price | currency:'EUR':'symbol':'1.0-0' }}
+              }
+            </span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">🏷️ Catégorie</span>
+            <span>{{ e.category }}</span>
+          </div>
+        </div>
+
+        <div class="details-description">
+          <h2>Description</h2>
+          <p>{{ e.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="not-found-inline">
+    <span class="not-found-icon">🔍</span>
+    <h2>Événement introuvable</h2>
+    <p>L'identifiant <strong>#{{ id() }}</strong> ne correspond à aucun événement.</p>
+    <a routerLink="/events" class="btn-back">← Retour à la liste</a>
+  </div>
+}
